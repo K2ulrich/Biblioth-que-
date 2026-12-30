@@ -1,0 +1,494 @@
+/* ==========================================================
+   style.css — Bibliothèque en Ligne
+   Design responsive : mobile (< 600px), tablette (600–1024px), desktop (> 1024px)
+   ========================================================== */
+
+:root {
+    --couleur-principale: #1d4e5f;
+    --couleur-principale-fonce: #143a47;
+    --couleur-accent: #d98e04;
+    --couleur-fond: #f7f7f5;
+    --couleur-carte: #ffffff;
+    --couleur-texte: #26313a;
+    --couleur-texte-clair: #5a6b76;
+    --couleur-bordure: #e0e0dc;
+    --couleur-succes: #2e7d32;
+    --couleur-succes-fond: #e8f5e9;
+    --couleur-erreur: #c62828;
+    --couleur-erreur-fond: #fdecea;
+    --couleur-info: #1565c0;
+    --couleur-info-fond: #e3f2fd;
+    --rayon: 10px;
+    --ombre: 0 2px 8px rgba(20, 58, 71, 0.08);
+    --transition: 0.2s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+}
+
+.conteneur {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+a {
+    color: var(--couleur-principale);
+}
+
+h1, h2, h3 {
+    color: var(--couleur-principale-fonce);
+    line-height: 1.25;
+}
+
+/* --- En-tête / navigation --- */
+.entete {
+    background: var(--couleur-principale);
+    box-shadow: var(--ombre);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.entete-interieur {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem 1.25rem;
+    flex-wrap: wrap;
+}
+
+.logo {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.2rem;
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    flex-wrap: wrap;
+}
+
+.navigation a {
+    color: #eef4f6;
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.navigation a:hover {
+    text-decoration: underline;
+}
+
+.bouton-nav {
+    background: var(--couleur-accent);
+    color: #26313a !important;
+    padding: 0.4rem 0.9rem;
+    border-radius: var(--rayon);
+    font-weight: 600;
+}
+
+.bouton-admin {
+    background: #6a3fa0;
+    color: #fff !important;
+}
+
+.info-utilisateur {
+    color: #cfe3e9;
+    font-size: 0.9rem;
+}
+
+.menu-mobile {
+    display: none;
+    flex-direction: column;
+    gap: 4px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.4rem;
+}
+
+.menu-mobile span {
+    width: 24px;
+    height: 2px;
+    background: #fff;
+}
+
+/* --- Contenu principal --- */
+.contenu-principal {
+    min-height: 60vh;
+    padding: 2rem 1.25rem 3rem;
+}
+
+/* --- Messages flash --- */
+.message {
+    padding: 0.8rem 1rem;
+    border-radius: var(--rayon);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.message-succes {
+    background: var(--couleur-succes-fond);
+    color: var(--couleur-succes);
+    border: 1px solid var(--couleur-succes);
+}
+
+.message-erreur {
+    background: var(--couleur-erreur-fond);
+    color: var(--couleur-erreur);
+    border: 1px solid var(--couleur-erreur);
+}
+
+.message-info {
+    background: var(--couleur-info-fond);
+    color: var(--couleur-info);
+    border: 1px solid var(--couleur-info);
+}
+
+/* --- Accueil --- */
+.section-hero {
+    text-align: center;
+    padding: 2.5rem 1rem;
+}
+
+.texte-intro {
+    max-width: 640px;
+    margin: 0.75rem auto 1.75rem;
+    color: var(--couleur-texte-clair);
+}
+
+.formulaire-recherche {
+    display: flex;
+    justify-content: center;
+    gap: 0.6rem;
+    max-width: 520px;
+    margin: 0 auto;
+    flex-wrap: wrap;
+}
+
+.formulaire-recherche input {
+    flex: 1;
+    min-width: 220px;
+    padding: 0.7rem 1rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    font-size: 1rem;
+}
+
+.etiquette-visible {
+    position: absolute;
+    left: -9999px;
+}
+
+.section-info {
+    padding: 2rem 0;
+}
+
+.grille-etapes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.2rem;
+}
+
+.carte-etape {
+    background: var(--couleur-carte);
+    padding: 1.2rem;
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+}
+
+/* --- Boutons --- */
+.bouton {
+    display: inline-block;
+    background: var(--couleur-principale);
+    color: #fff;
+    border: none;
+    padding: 0.65rem 1.3rem;
+    border-radius: var(--rayon);
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background var(--transition);
+}
+
+.bouton:hover {
+    background: var(--couleur-principale-fonce);
+}
+
+.bouton:disabled {
+    background: #a9b6bb;
+    cursor: not-allowed;
+}
+
+.bouton-secondaire {
+    background: #e4e9ea;
+    color: var(--couleur-texte);
+}
+
+.bouton-secondaire:hover {
+    background: #d3dadb;
+}
+
+.bouton-danger {
+    background: var(--couleur-erreur);
+}
+
+.bouton-danger:hover {
+    background: #a41f1f;
+}
+
+.formulaire-inline {
+    display: inline-block;
+}
+
+/* --- Listes de livres --- */
+.liste-livres {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.carte-livre {
+    background: var(--couleur-carte);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.auteur-livre {
+    color: var(--couleur-texte-clair);
+    font-style: italic;
+    margin: 0;
+}
+
+.disponible {
+    color: var(--couleur-succes);
+    font-weight: 600;
+}
+
+.indisponible {
+    color: var(--couleur-erreur);
+    font-weight: 600;
+}
+
+.info-emprunt {
+    font-size: 0.85rem;
+    color: var(--couleur-texte-clair);
+    margin: 0;
+}
+
+.actions-carte {
+    display: flex;
+    gap: 0.6rem;
+    margin-top: 0.6rem;
+    flex-wrap: wrap;
+}
+
+.message-vide {
+    color: var(--couleur-texte-clair);
+    margin-top: 1.5rem;
+}
+
+.titre-resultats {
+    margin-top: 1.5rem;
+}
+
+/* --- Détails d'un livre --- */
+.lien-retour {
+    display: inline-block;
+    margin-bottom: 1rem;
+    text-decoration: none;
+}
+
+.fiche-livre {
+    background: var(--couleur-carte);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 1.8rem;
+    max-width: 720px;
+}
+
+.details-livre dt {
+    font-weight: 700;
+    margin-top: 1rem;
+    color: var(--couleur-principale-fonce);
+}
+
+.details-livre dd {
+    margin: 0.2rem 0 0;
+}
+
+/* --- Authentification --- */
+.colonnes-auth {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+.carte-auth {
+    background: var(--couleur-carte);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 1.8rem;
+}
+
+.carte-auth-centree {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.carte-auth label,
+.formulaire-livre label {
+    display: block;
+    font-weight: 600;
+    margin: 0.9rem 0 0.3rem;
+    font-size: 0.9rem;
+}
+
+.carte-auth input,
+.formulaire-livre input,
+.formulaire-livre textarea {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.carte-auth button,
+.formulaire-livre button {
+    margin-top: 1.2rem;
+}
+
+/* --- Formulaires livre (ajout / modification) --- */
+.formulaire-livre {
+    background: var(--couleur-carte);
+    border-radius: var(--rayon);
+    box-shadow: var(--ombre);
+    padding: 1.8rem;
+    max-width: 640px;
+}
+
+.actions-formulaire {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1.4rem;
+}
+
+/* --- Administration --- */
+.entete-admin {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.4rem;
+}
+
+.tableau-admin {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--couleur-carte);
+    border-radius: var(--rayon);
+    overflow: hidden;
+    box-shadow: var(--ombre);
+}
+
+.tableau-admin th,
+.tableau-admin td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.tableau-admin th {
+    background: var(--couleur-principale);
+    color: #fff;
+}
+
+.actions-tableau {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.champ-invalide {
+    border-color: var(--couleur-erreur) !important;
+    background: var(--couleur-erreur-fond);
+}
+
+/* --- Pied de page --- */
+.pied-de-page {
+    background: var(--couleur-principale-fonce);
+    color: #cfe3e9;
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.85rem;
+}
+
+/* ==========================================================
+   Responsive — Tablette (600–1024px)
+   ========================================================== */
+@media (max-width: 1024px) {
+    .grille-etapes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .liste-livres {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ==========================================================
+   Responsive — Mobile (< 600px)
+   ========================================================== */
+@media (max-width: 600px) {
+    .menu-mobile {
+        display: flex;
+    }
+    .navigation {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+        padding-top: 0.8rem;
+    }
+    .navigation.ouvert {
+        display: flex;
+    }
+    .grille-etapes,
+    .liste-livres,
+    .colonnes-auth {
+        grid-template-columns: 1fr;
+    }
+    .entete-admin {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .tableau-admin {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+}
